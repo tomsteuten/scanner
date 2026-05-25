@@ -235,7 +235,7 @@
       await addLine('  Flagged conversations: <span class="counter red">17</span>', 'log-line red');
       await sleep(400);
       await addLine('  Extracting message content... <span class="bright">DONE</span>', 'log-line');
-      await sleep(600);
+      await sleep(1400);
 
       // --- BROWSER HISTORY ---
       await addLine('<span class="section-title">[ Browser History Scan ]</span>', 'log-line');
@@ -254,7 +254,7 @@
       await addLine('  Incognito sessions recovered: <span class="counter red">43</span>', 'log-line red');
       await sleep(400);
       await addLine('  Cookies and session data: <span class="bright">CAPTURED</span>', 'log-line bright');
-      await sleep(700);
+      await sleep(1500);
 
       // --- PHOTOS ---
       await addLine('<span class="section-title">[ Photo Library Scan ]</span>', 'log-line');
@@ -271,7 +271,7 @@
       await animateCounter(photoCounter, 2203, 1600);
       await sleep(400);
       await addLine('  "Interesting" photos flagged: <span class="counter red">9</span>', 'log-line red');
-      await sleep(600);
+      await sleep(1400);
 
       // --- UPLOAD ---
       await addLine('<span class="section-title">[ Uploading to Cloud ]</span>', 'log-line');
@@ -308,7 +308,7 @@
       await addLine('  Upload complete. Data secured.', 'log-line bright');
       await sleep(500);
       await addLine('> Report will be forwarded to device owner\'s employer.', 'log-line red');
-      await sleep(1200);
+      await sleep(4200);
 
       // --- REVEAL ---
       warningBanner.style.display = 'none';
