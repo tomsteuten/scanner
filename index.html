@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Security Alert</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #000;
+      color: #00ff41;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      padding: 18px 16px;
+      min-height: 100vh;
+    }
+
+    #warning-banner {
+      background: #ff0000;
+      color: #fff;
+      text-align: center;
+      font-weight: bold;
+      font-size: 12px;
+      padding: 6px;
+      letter-spacing: 1px;
+      animation: blink 0.7s step-start infinite;
+      margin-bottom: 18px;
+      border-radius: 3px;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    #header {
+      border-bottom: 1px solid #00ff41;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    #header .title {
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    #header .subtitle {
+      color: #00aa2b;
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .log-line {
+      margin: 2px 0;
+      color: #00cc35;
+    }
+
+    .log-line.dim { color: #006615; }
+    .log-line.bright { color: #00ff41; }
+    .log-line.red { color: #ff4444; }
+    .log-line.yellow { color: #ffcc00; }
+
+    .section-title {
+      color: #00ff41;
+      font-weight: bold;
+      margin-top: 14px;
+      margin-bottom: 4px;
+      letter-spacing: 1px;
+    }
+
+    .progress-bar-wrap {
+      background: #001a00;
+      border: 1px solid #00ff41;
+      height: 16px;
+      margin: 8px 0;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: #00ff41;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    .counter {
+      font-weight: bold;
+      color: #00ff41;
+    }
+
+    #reveal {
+      display: none;
+      margin-top: 30px;
+      padding: 20px;
+      border: 2px solid #00ff41;
+      border-radius: 6px;
+      text-align: center;
+      animation: fadeIn 0.8s ease-in;
+    }
+
+    #reveal .big {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      color: #00ff41;
+    }
+
+    #reveal .sub {
+      margin-top: 14px;
+      color: #00cc35;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    #reveal .extra {
+      margin-top: 16px;
+      color: #ffcc00;
+      font-size: 12px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    #cursor::after {
+      content: '█';
+      animation: blink 0.9s step-start infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="warning-banner">⚠ DO NOT CLOSE — SECURITY SCAN IN PROGRESS ⚠</div>
+
+  <div id="header">
+    <div class="title">APPLE DEVICE SECURITY AGENT v4.1.2</div>
+    <div class="subtitle">Unauthorized access detected — initiating forensic scan</div>
+  </div>
+
+  <div id="log"></div>
+
+  <div id="reveal">
+    <div class="big">JUST KIDDING.</div>
+    <div class="sub">
+      We didn't upload anything.<br />
+      We can't read your texts.<br />
+      We don't know about your browser history.<br /><br />
+      <span style="color:#ff4444;">...but maybe clear it anyway, yeah?</span>
+    </div>
+    <div class="extra">
+      — Placed here by someone who knows you too well 😘
+    </div>
+  </div>
+
+  <script>
+    const log = document.getElementById('log');
+    const reveal = document.getElementById('reveal');
+    const warningBanner = document.getElementById('warning-banner');
+
+    function addLine(text, cls = 'log-line', delay = 0) {
+      return new Promise(resolve => {
+        setTimeout(() => {
+          const div = document.createElement('div');
+          div.className = cls;
+          div.innerHTML = text;
+          log.appendChild(div);
+          window.scrollTo(0, document.body.scrollHeight);
+          resolve(div);
+        }, delay);
+      });
+    }
+
+    function sleep(ms) {
+      return new Promise(r => setTimeout(r, ms));
+    }
+
+    function animateCounter(element, target, duration) {
+      return new Promise(resolve => {
+        const start = Date.now();
+        const tick = () => {
+          const elapsed = Date.now() - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          element.textContent = Math.floor(eased * target).toLocaleString();
+          if (progress < 1) requestAnimationFrame(tick);
+          else resolve();
+        };
+        tick();
+      });
+    }
+
+    function animateProgressBar(fill, duration) {
+      return new Promise(resolve => {
+        const start = Date.now();
+        const tick = () => {
+          const elapsed = Date.now() - start;
+          const pct = Math.min((elapsed / duration) * 100, 100);
+          fill.style.width = pct + '%';
+          if (pct < 100) requestAnimationFrame(tick);
+          else resolve();
+        };
+        tick();
+      });
+    }
+
+    async function run() {
+      await sleep(400);
+      await addLine('> Connecting to Apple Diagnostic Services...', 'log-line dim');
+      await sleep(900);
+      await addLine('> Connection established. [192.168.0.1 → ads.apple-security.com]', 'log-line dim');
+      await sleep(700);
+      await addLine('> Device fingerprint matched. UDID confirmed.', 'log-line bright');
+      await sleep(600);
+      await addLine('> Scanning device storage...', 'log-line');
+      await sleep(800);
+
+      // --- TEXTS ---
+      await addLine('<span class="section-title">[ iMessage / SMS Scan ]</span>', 'log-line');
+      await sleep(300);
+
+      const textLine = document.createElement('div');
+      textLine.className = 'log-line';
+      const textCounter = document.createElement('span');
+      textCounter.className = 'counter';
+      textCounter.textContent = '0';
+      textLine.append('  Messages indexed: ', textCounter);
+      log.appendChild(textLine);
+
+      await animateCounter(textCounter, 4847, 2200);
+      await sleep(300);
+      await addLine('  Flagged conversations: <span class="counter red">17</span>', 'log-line red');
+      await sleep(400);
+      await addLine('  Extracting message content... <span class="bright">DONE</span>', 'log-line');
+      await sleep(600);
+
+      // --- BROWSER HISTORY ---
+      await addLine('<span class="section-title">[ Browser History Scan ]</span>', 'log-line');
+      await sleep(300);
+
+      const histLine = document.createElement('div');
+      histLine.className = 'log-line';
+      const histCounter = document.createElement('span');
+      histCounter.className = 'counter';
+      histCounter.textContent = '0';
+      histLine.append('  History entries: ', histCounter);
+      log.appendChild(histLine);
+
+      await animateCounter(histCounter, 12391, 2400);
+      await sleep(300);
+      await addLine('  Incognito sessions recovered: <span class="counter red">43</span>', 'log-line red');
+      await sleep(400);
+      await addLine('  Cookies and session data: <span class="bright">CAPTURED</span>', 'log-line bright');
+      await sleep(700);
+
+      // --- PHOTOS ---
+      await addLine('<span class="section-title">[ Photo Library Scan ]</span>', 'log-line');
+      await sleep(300);
+
+      const photoLine = document.createElement('div');
+      photoLine.className = 'log-line';
+      const photoCounter = document.createElement('span');
+      photoCounter.className = 'counter';
+      photoCounter.textContent = '0';
+      photoLine.append('  Photos scanned: ', photoCounter);
+      log.appendChild(photoLine);
+
+      await animateCounter(photoCounter, 2203, 1600);
+      await sleep(400);
+      await addLine('  "Interesting" photos flagged: <span class="counter red">9</span>', 'log-line red');
+      await sleep(600);
+
+      // --- UPLOAD ---
+      await addLine('<span class="section-title">[ Uploading to Cloud ]</span>', 'log-line');
+      await sleep(400);
+
+      const barWrap = document.createElement('div');
+      barWrap.className = 'progress-bar-wrap';
+      const barFill = document.createElement('div');
+      barFill.className = 'progress-bar-fill';
+      barWrap.appendChild(barFill);
+      log.appendChild(barWrap);
+
+      const uploadLabel = document.createElement('div');
+      uploadLabel.className = 'log-line yellow';
+      uploadLabel.textContent = '  Uploading... 0%';
+      log.appendChild(uploadLabel);
+
+      const uploadStart = Date.now();
+      const uploadDuration = 2800;
+      await new Promise(resolve => {
+        const tick = () => {
+          const elapsed = Date.now() - uploadStart;
+          const pct = Math.min(Math.floor((elapsed / uploadDuration) * 100), 100);
+          barFill.style.width = pct + '%';
+          uploadLabel.textContent = '  Uploading... ' + pct + '%';
+          window.scrollTo(0, document.body.scrollHeight);
+          if (pct < 100) requestAnimationFrame(tick);
+          else resolve();
+        };
+        tick();
+      });
+
+      await sleep(300);
+      await addLine('  Upload complete. Data secured.', 'log-line bright');
+      await sleep(500);
+      await addLine('> Report will be forwarded to device owner\'s employer.', 'log-line red');
+      await sleep(1200);
+
+      // --- REVEAL ---
+      warningBanner.style.display = 'none';
+      reveal.style.display = 'block';
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    run();
+  </script>
+</body>
+</html>
